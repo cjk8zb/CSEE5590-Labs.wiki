@@ -1,5 +1,3 @@
-# Lab 2
-
 YouTube Video Link: [Lab2 Part 1 and 2](https://www.youtube.com/watch?v=cLmmAJTE0vA)
 
 ## Part 1: HIVE USE-CASE

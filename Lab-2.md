@@ -10,7 +10,7 @@ First, run the Hive command line tool from the terminal:
 hive
 ```
 
-![](Screenshots/Lab2/image001.png)
+![](Images/Lab2/image001.png)
 
 Then create a database called `hero`:
 
@@ -18,7 +18,7 @@ Then create a database called `hero`:
 CREATE DATABASE hero;
 ```
 
-![](Screenshots/Lab2/image002.png)
+![](Images/Lab2/image002.png)
 
 Then use the `hero` database:
 
@@ -26,7 +26,7 @@ Then use the `hero` database:
 USE hero;
 ```
 
-![](Screenshots/Lab2/image003.png)
+![](Images/Lab2/image003.png)
 
 Now create a `superheros` table:
 
@@ -46,7 +46,7 @@ CREATE TABLE superheros (
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
 ```
 
-![](Screenshots/Lab2/image004.png)
+![](Images/Lab2/image004.png)
 
 To see the table use this code:
 
@@ -54,7 +54,7 @@ To see the table use this code:
 DESCRIBE superheros;
 ```
 
-![](Screenshots/Lab2/image005.png)
+![](Images/Lab2/image005.png)
 
 Then load the data from a local file:
 
@@ -62,7 +62,7 @@ Then load the data from a local file:
 LOAD DATA LOCAL INPATH '/home/cloudera/Desktop/Lab2/Heros' INTO TABLE superheros;
 ```
 
-![](Screenshots/Lab2/image006.png)
+![](Images/Lab2/image006.png)
 
 Verify that the data was entered by querying the table:
 
@@ -70,7 +70,7 @@ Verify that the data was entered by querying the table:
 SELECT * FROM superheros;
 ```
 
-![](Screenshots/Lab2/image007.png)
+![](Images/Lab2/image007.png)
 
 
 We can now restructure the data using Complex Data Types; we will use structs to group similar attributes into color and size. Start by creating a new table, `superheros2`:
@@ -93,7 +93,7 @@ FIELDS TERMINATED BY '\t'
 COLLECTION ITEMS TERMINATED BY ',';
 ```
 
-![](Screenshots/Lab2/image008.png)
+![](Images/Lab2/image008.png)
 
 To see the `superheros2` table use this:
 
@@ -101,7 +101,7 @@ To see the `superheros2` table use this:
 DESCRIBE superheros2;
 ```
 
-![](Screenshots/Lab2/image009.png)
+![](Images/Lab2/image009.png)
 
 After we done loading the Super Hero tables then we have to load the Super Powers:
 
@@ -278,7 +278,7 @@ CREATE TABLE superpowers (
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',';
 ```
 
-![](Screenshots/Lab2/image010.png)
+![](Images/Lab2/image010.png)
 
 
 To see the table:
@@ -287,7 +287,7 @@ To see the table:
 DESCRIBE superpowers;
 ```
 
-![](Screenshots/Lab2/image011.png)
+![](Images/Lab2/image011.png)
 
 Then load the data to the superpowers table:
 
@@ -295,7 +295,7 @@ Then load the data to the superpowers table:
 LOAD DATA LOCAL INPATH '/home/cloudera/Desktop/Lab2/Powers' INTO TABLE superpowers;
 ```
 
-![](Screenshots/Lab2/image012.png)
+![](Images/Lab2/image012.png)
 
 To see the table:
 
@@ -303,7 +303,7 @@ To see the table:
 SELECT * FROM superpowers;
 ```
 
-![](Screenshots/Lab2/image013.png)
+![](Images/Lab2/image013.png)
 
 We had to use more then one complex data types, because of this we used array on the superpower table : because of this we create superpower2 table;
 
@@ -316,7 +316,7 @@ FIELDS TERMINATED BY '\t'
 COLLECTION ITEMS TERMINATED BY ',';
 ```
 
-![](Screenshots/Lab2/image014.png)
+![](Images/Lab2/image014.png)
 
 To see the table :
 
@@ -324,7 +324,7 @@ To see the table :
 DESCRIBE superpowers2;
 ```
 
-![](Screenshots/Lab2/image015.png)
+![](Images/Lab2/image015.png)
 
 After creating the complex data types we have to enter the data to thus tables, first enter data to the `superheros2`:
 
@@ -341,7 +341,7 @@ SELECT id, name, gender, race,
 FROM superheros;
 ```
 
-![](Screenshots/Lab2/image016.png)
+![](Images/Lab2/image016.png)
 
 Then we insert the superpower2:
 
@@ -523,7 +523,7 @@ FROM (
 GROUP BY name;
 ```
 
-![](Screenshots/Lab2/image017.png)
+![](Images/Lab2/image017.png)
 
 After we done creating all the tables and we have to combine all of it in single table for faster time search because of this we create finalsuper table:
 
@@ -546,7 +546,7 @@ FIELDS TERMINATED BY '\t'
 COLLECTION ITEMS TERMINATED BY ',';
 ```
 
-![](Screenshots/Lab2/image018.png)
+![](Images/Lab2/image018.png)
 
 Then describe the table:
 
@@ -554,7 +554,7 @@ Then describe the table:
 DESCRIBE finalsuper;
 ```
 
-![](Screenshots/Lab2/image019.png)
+![](Images/Lab2/image019.png)
 
 Then insert all the data from the `superheros2` and `superpowers2` to `finalsuper` table:
 
@@ -565,7 +565,7 @@ FROM superheros2
 JOIN superpowers2 ON superheros2.name = superpowers2.name;
 ```
 
-![](Screenshots/Lab2/image020.png)
+![](Images/Lab2/image020.png)
 
 ### 10 Intuitive Questions
 
@@ -575,7 +575,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT name FROM finalsuper WHERE gender='Male';
 	```
 
-	![](Screenshots/Lab2/image021.png)
+	![](Images/Lab2/image021.png)
 
 2. Find all superheroes with brown eyes:
 
@@ -583,7 +583,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT name FROM finalsuper WHERE color.eye ='brown';
 	```
 
-	![](Screenshots/Lab2/image022.png)
+	![](Images/Lab2/image022.png)
 
 3. The total number of publishers:
 
@@ -591,7 +591,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT COUNT(DISTINCT publisher) FROM finalsuper;
 	```
 
-	![](Screenshots/Lab2/image023.png)
+	![](Images/Lab2/image023.png)
 
 4. Find all bald superheroes:
 
@@ -599,7 +599,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT name FROM finalsuper WHERE race = 'Human' AND color.hair = 'No Hair';
 	```
 
-	![](Screenshots/Lab2/image024.png)
+	![](Images/Lab2/image024.png)
 
 5. Find all superheroes whose name starts with 'Y':
 
@@ -607,7 +607,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT name FROM finalsuper WHERE name LIKE 'Y%';
 	```
 
-	![](Screenshots/Lab2/image025.png)
+	![](Images/Lab2/image025.png)
 
 6. Show Abraxas's powers:
 
@@ -615,7 +615,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT powers FROM finalsuper WHERE name = 'Abraxas';
 	```
 
-	![](Screenshots/Lab2/image026.png)
+	![](Images/Lab2/image026.png)
 
 7. Find the most common alignment:
 
@@ -623,7 +623,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT alignment, COUNT(*) total FROM finalsuper GROUP BY alignment ORDER BY total DESC LIMIT 1;
 	```
 
-	![](Screenshots/Lab2/image027.png)
+	![](Images/Lab2/image027.png)
 
 8. Find Human superheroes that have a negative weight:
 
@@ -631,7 +631,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT name FROM finalsuper WHERE race = 'Human' AND size.weight < 0;
 	```
 
-	![](Screenshots/Lab2/image028.png)
+	![](Images/Lab2/image028.png)
 
 9. Find superheroes whose height is between 0 and 100:
 
@@ -639,7 +639,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT name FROM finalsuper WHERE size.height BETWEEN 0 AND 100;
 	```
 
-	![](Screenshots/Lab2/image029.png)
+	![](Images/Lab2/image029.png)
 
 10. How many female superheroes are good or bad:
 
@@ -647,7 +647,7 @@ JOIN superpowers2 ON superheros2.name = superpowers2.name;
 	SELECT COUNT(*) FROM finalsuper WHERE gender = 'Female' AND (alignment = 'good' OR alignment = 'bad');
 	```
 
-	![](Screenshots/Lab2/image030.png)
+	![](Images/Lab2/image030.png)
 
 
 ##Part 2: SOLR USE-CASE
@@ -658,7 +658,7 @@ We will interface with Solr using the Terminal and a Web Browser. The Terminal c
 solrctl
 ```
 
-![](Screenshots/Lab2/image031.png)
+![](Images/Lab2/image031.png)
 
 We will need to create a custom schema to work with our [sample data](https://www.briandunning.com/sample-data/).
 
@@ -668,11 +668,11 @@ To begin, generate the configuration for the lab2 core:
 solrctl instancedir --generate $HOME/configurationLab2
 ```
 
-![](Screenshots/Lab2/image032.png)
+![](Images/Lab2/image032.png)
 
 You will find the generated directory in your home folder:
 
-![](Screenshots/Lab2/image033.png)
+![](Images/Lab2/image033.png)
 
 
 Using the File System UI, Go to `home > configurationLab2 > conf` and open `schema.xml` with `gedit`.
@@ -683,17 +683,17 @@ Or, from the Terminal execute this command to perform the same task:
 gedit ~/configurationLab2/conf/schema.xml
 ```
 
-![](Screenshots/Lab2/image034.png)
+![](Images/Lab2/image034.png)
 
 Replace the contents of the `schema.xml` file with the `schema.xml` file in the Lab2 folder.
 
 The `schema.xml` file in the Lab2 folder contains field definitions to properly handle the dataset.
 
-![](Screenshots/Lab2/image035.png)
+![](Images/Lab2/image035.png)
 
 Additionally, the uniqueKey is specified as the email column.
 
-![](Screenshots/Lab2/image036.png)
+![](Images/Lab2/image036.png)
 
 
 Save the modified Scheme, and from Terminal, load the `lab2` configuration.
@@ -702,7 +702,7 @@ Save the modified Scheme, and from Terminal, load the `lab2` configuration.
 solrctl instancedir --create lab2 $HOME/configurationLab2
 ```
 
-![](Screenshots/Lab2/image037.png)
+![](Images/Lab2/image037.png)
 
 Finally, create the `lab2` collection.
 
@@ -710,13 +710,13 @@ Finally, create the `lab2` collection.
 solrctl collection --create lab2
 ```
 
-![](Screenshots/Lab2/image038.png)
+![](Images/Lab2/image038.png)
 
 We are now done with the Terminal, the remaining work will be done with the Web Browser.
 
 Navigate to the `Solr Admin` by using this link http://quickstart.cloudera:8983/solr/#/
 
-![](Screenshots/Lab2/image039.png)
+![](Images/Lab2/image039.png)
 
 Import the dataset into the newly created core:
 
@@ -724,11 +724,11 @@ Import the dataset into the newly created core:
 - Navigate to the `Documents` section.
 - Set the `Document Type` to `CSV`
 
-	![](Screenshots/Lab2/image040.png)
+	![](Images/Lab2/image040.png)
 
 - Paste the contents of `us-500.csv` into the `Document(s)` text area.
 - Click the `Submit Document` button.
-	![](Screenshots/Lab2/image041.png)
+	![](Images/Lab2/image041.png)
 
 We can now perform queries against or dataset. Navigate to the `Query` page to begin.
 
@@ -740,7 +740,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	state:LA AND _query_:"city: New Orleans"
 	```
 
-	![](Screenshots/Lab2/image042.png)
+	![](Images/Lab2/image042.png)
 
 2. Where city is `New York` with nested query where `company_name` ends with `inc` (QTime: 319):
 
@@ -748,7 +748,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	city:"New York" AND _query_:"company_name:*inc"
 	```
 
-	![](Screenshots/Lab2/image043.png)
+	![](Images/Lab2/image043.png)
 
 3. Where `first_name` starts with `Jo` with nested query where `state` is `CA` (QTime: 34):
 
@@ -756,7 +756,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	first_name:Jo* AND _query_:"state:CA"
 	```
 
-	![](Screenshots/Lab2/image044.png)
+	![](Images/Lab2/image044.png)
 
 4. Where `city` is `Abilene` with nested query where `state` is `KS` or `TX` (QTime: 6):
 
@@ -764,7 +764,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	city:Abilene AND _query_:"state:KS OR state:TX"
 	```
 
-	![](Screenshots/Lab2/image045.png)
+	![](Images/Lab2/image045.png)
 
 5. Where `city` is `Baltimore` with nested query where `zip` starts with `2121` (QTime: 6):
 
@@ -772,7 +772,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	city:Baltimore AND _query_:"zip:2121*"
 	```
 
-	![](Screenshots/Lab2/image046.png)
+	![](Images/Lab2/image046.png)
 
 ### 5 Simple Queries and QTime for Each
 
@@ -782,7 +782,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	-email:*.com
 	```
 
-	![](Screenshots/Lab2/image047.png)
+	![](Images/Lab2/image047.png)
 
 2. Where either `phone1` or `phone2` starts with `913-` (QTime: 10):
 
@@ -790,7 +790,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	phone1:913-* OR phone2:913-*
 	```
 
-	![](Screenshots/Lab2/image048.png)
+	![](Images/Lab2/image048.png)
 
 3. Where `address` ends with `st` (QTime: 36):
 
@@ -798,7 +798,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	address:*st "QTime": 36
 	```
 
-	![](Screenshots/Lab2/image049.png)
+	![](Images/Lab2/image049.png)
 
 4. Where `first_name` is `Dalene` (QTime: 2):
 
@@ -806,7 +806,7 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	first_name:Dalene "QTime": 2
 	```
 
-	![](Screenshots/Lab2/image050.png)
+	![](Images/Lab2/image050.png)
 
 5. Where `city` is `Abilene` (QTime: 1):
 
@@ -814,4 +814,4 @@ We can now perform queries against or dataset. Navigate to the `Query` page to b
 	city:Abilene
 	```
 
-	![](Screenshots/Lab2/image051.png)
+	![](Images/Lab2/image051.png)

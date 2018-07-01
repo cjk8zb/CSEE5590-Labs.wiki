@@ -1,1 +1,3 @@
-Welcome to the CSEE5590-Labs wiki!
+CSEE5590-Labs
+
+[[Lab 2]]
